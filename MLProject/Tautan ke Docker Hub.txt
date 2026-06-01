@@ -1,0 +1,2 @@
+Docker Image Model Link:
+https://hub.docker.com/repository/docker/sokadz/oxford-model

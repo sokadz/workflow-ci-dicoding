@@ -1,0 +1,11 @@
+name: mlops-env
+channels:
+  - conda-forge
+dependencies:
+  - python=3.10
+  - pip
+  - pip:
+    - tensorflow==2.13.0
+    - mlflow
+    - Pillow
+    - numpy
