@@ -1,4 +1,4 @@
-name: CI Workflow MLProject Advance
+name: CI Workflow MLProject
 
 on:
   push:
@@ -9,22 +9,22 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Code
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
 
-      - name: Setup Miniconda
-        uses: conda-incubator/setup-miniconda@v2
+      - name: Setup Python
+        uses: actions/setup-python@v4
         with:
-          auto-update-conda: true
           python-version: "3.10"
 
-      - name: Install MLflow
-        run: pip install mlflow
+      - name: Install Dependencies
+        run: |
+          pip install mlflow tensorflow==2.13.0 Pillow numpy
 
       - name: Train Model using MLflow Project
         run: |
           cd MLProject
-          # This will read the MLProject and conda.yaml files
-          mlflow run .
+          # Bypass the GitHub Actions Conda bug by using local env
+          mlflow run . --env-manager=local
 
       - name: Save Artifacts to GitHub
         uses: actions/upload-artifact@v4
